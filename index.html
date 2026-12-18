@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngineerUp | Engineering Design, Manufacturing &amp; Industrial &amp; Commercial Supply</title>
+  <meta
+    name="description"
+    content="EngineerUp is an engineering-led enterprise delivering mechanical design, network-executed manufacturing, and industrial &amp; commercial supply across Pan-India and global markets."
+  />
+  <style>
+    :root {
+      --navy: #083358;
+      --navy-mid: #0b3b60;
+      --navy-dark: #05223b;
+      --steel: #14639c;
+      --steel-hover: #1d6fa5;
+      --steel-light: #e8f2f9;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #102a43;
+      --muted: #486581;
+      --border: #d9e2ec;
+      --radius: 10px;
+      --shadow: 0 6px 22px rgba(8, 51, 88, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--steel);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Two-Row Mockup Navigation */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(8, 51, 88, 0.05);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav-bar-wrap {
+      border-top: 1px solid #edf2f7;
+      background: #ffffff;
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    nav.main-nav a {
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav.main-nav a:first-child {
+      color: var(--steel);
+      font-weight: 700;
+    }
+
+    nav.main-nav a:hover {
+      background: var(--steel-light);
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero matching Laptop Mockup */
+    section[id] {
+      scroll-margin-top: 120px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 48%, var(--steel) 100%);
+      color: #ffffff;
+      padding: 62px 0 96px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 65%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e6f2ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 620px;
+    }
+
+    .hero-emblem-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-emblem-circle {
+      width: 248px;
+      height: 248px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 8px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 42px rgba(5, 34, 59, 0.42);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .hero-emblem-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Overlapping 3-Column Feature Cards Row */
+    .feature-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: -54px;
+      padding-bottom: 24px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--steel-light);
+      color: var(--steel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-steel {
+      background: var(--steel);
+      color: #ffffff;
+    }
+
+    .btn-steel:hover {
+      background: var(--steel-hover);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--steel);
+    }
+
+    .btn-secondary {
+      background: var(--steel-light);
+      color: var(--navy);
+      border-color: #b8d4ea;
+    }
+
+    .btn-secondary:hover {
+      background: #d6e8f5;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: #ffffff;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-card li {
+      margin-bottom: 8px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--steel);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-alt .card {
+      background: var(--bg);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    /* 6-Step Execution Strip */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--steel);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--steel);
+      margin-bottom: 4px;
+    }
+
+    .step-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .step-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Filter Buttons & 9 Verticals */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .vertical-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--steel);
+      background: var(--steel-light);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Forms */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .form-intro {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--steel);
+      background: #ffffff;
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 8px 0 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .consent-row input {
+      width: auto;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .form-status {
+      margin-left: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .fallback-note {
+      margin: 12px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Setup Helper */
+    .helper-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    details.script-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+      list-style: none;
+    }
+
+    details.script-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.script-details summary::before {
+      content: "▸ ";
+      color: var(--steel);
+    }
+
+    details.script-details[open] summary::before {
+      content: "▾ ";
+    }
+
+    pre.code-block {
+      background: #0f2942;
+      color: #e6f1fa;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+
+    .notice-strip {
+      background: var(--steel-light);
+      border: 1px solid #bfd8ec;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.86);
+      padding: 36px 0 24px;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 10px;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    .footer-grid a {
+      color: #9ad0f5;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        padding: 46px 0 80px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero-emblem-circle {
+        width: 184px;
+        height: 184px;
+      }
+
+      .header-rfq-btn {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      nav.main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 0 12px;
+      }
+
+      nav.main-nav.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable Exact EngineerUp Logo SVG Fallback -->
+  <svg style="display:none;" aria-hidden="true">
+    <defs>
+      <g id="eu-exact-logo">
+        <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#083358" stroke-width="6" />
+        <path d="M54 20H66L68.5 28.4C71.6 29.3 74.5 30.6 77.2 32.3L85 28.1L93.5 36.6L89.3 44.4C91 47.1 92.3 50 93.2 53.1L101.6 55.6V67.6L93.2 70.1C92.3 73.2 91 76.1 89.3 78.8L93.5 86.6L85 95.1L77.2 90.9C74.5 92.6 71.6 93.9 68.5 94.8L66 103.2H54L51.5 94.8C48.4 93.9 45.5 92.6 42.8 90.9L35 95.1L26.5 86.6L30.7 78.8C29 76.1 27.7 73.2 26.8 70.1L18.4 67.6V55.6L26.8 53.1C27.7 50 29 47.1 30.7 44.4L26.5 36.6L35 28.1L42.8 32.3C45.5 30.6 48.4 29.3 51.5 28.4L54 20Z" fill="#14639c" />
+        <circle cx="60" cy="54" r="15.5" fill="#ffffff" />
+        <path d="M54 67H66L64.2 73.5H55.8L54 67Z" fill="#ffffff" />
+        <path d="M56.5 55.5C56.5 51.6 60 51.6 60 55.5C60 51.6 63.5 51.6 63.5 55.5V67" stroke="#14639c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M37 88L53 72L63 82L83 59" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M71 59H83V71" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- White Sticky Header matching Mockup -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <a class="brand" href="#home">
+          <span class="brand-logo-wrap">
+            <img
+              src="Profile picture.png"
+              alt="EngineerUp Logo"
+              onerror="this.style.display='none'; document.getElementById('eu-header-svg').style.display='block';"
+            />
+            <svg id="eu-header-svg" style="display:none; width:42px; height:42px;" viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#eu-exact-logo"></use>
+            </svg>
+          </span>
+          <span>
+            EngineerUp
+            <span class="brand-sub">Design &bull; Manufacture &bull; Supply</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-steel header-rfq-btn">Request a Quote (RFQ)</a>
+          <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+            Menu
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar-wrap">
+      <div class="container">
+        <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About EngineerUp</a>
+          <a href="#engineering-design">Engineering Design &amp; Development</a>
+          <a href="#manufacturing-supply">Manufacturing &amp; Industrial Supply</a>
+          <a href="#industries">Industries &amp; Sectors</a>
+          <a href="#network">Our Network &amp; Capabilities</a>
+          <a href="#contact">Contact Us</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HOME (Deep Navy Hero Banner + Prominent Circular Emblem) -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">Pan-India &amp; Global B2B Industrial &amp; Commercial Execution</span>
+        <h1>Engineering Ideas. Manufacturing Solutions. Integrated Industrial &amp; Commercial Supply.</h1>
+        <p>
+          Pan-India &amp; Global B2B Industrial &amp; Commercial Execution &bull; Mechanical Design, Partner
+          Manufacturing, Equipment Supply &amp; Custom Spares.
+        </p>
+        <div class="btn-row">
+          <a href="#contact" class="btn btn-steel">Request a Quote (RFQ)</a>
+          <a href="#network" class="btn btn-outline-white">Join Network</a>
+        </div>
+      </div>
+
+      <div class="hero-emblem-wrap">
+        <div class="hero-emblem-circle">
+          <img
+            src="Profile picture.png"
+            alt="EngineerUp Emblem"
+            onerror="this.style.display='none'; document.getElementById('eu-hero-svg').style.display='block';"
+          />
+          <svg id="eu-hero-svg" style="display:none; width:100%; height:100%;" viewBox="0 0 120 120" aria-hidden="true">
+            <use href="#eu-exact-logo"></use>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlapping 3-Column Feature Cards Row -->
+  <div class="container feature-strip">
+    <div class="grid-3">
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3>Engineering Design</h3>
+          <p>Mechanical &amp; product design, 2D/3D CAD, BOMs/BOQs, VAVE, and commercial estimation.</p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+            <path d="M6 14V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6"></path>
+            <path d="M12 2v4"></path>
+            <path d="M9 10h6"></path>
+          </svg>
+        </div>
+        <div>
+          <h3>Manufacturing Processes</h3>
+          <p>CNC/VMC machining, fabrication, sheet metal, assemblies, and finishing via vetted partners.</p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div>
+          <h3>Industrial &amp; Commercial Supply</h3>
+          <p>Process equipment, commercial kitchens, HVAC/facility units, water treatment, gearboxes, earthing, and spares.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Six-Stage Execution Workflow</div>
+        <h2>Single-Point Technical Accountability From Concept to Dispatch</h2>
+        <p>
+          We combine engineering discipline with scalable external production and supply channels
+          across industrial hubs in India and export markets worldwide.
+        </p>
+      </div>
+
+      <div class="steps-grid" aria-label="Six Execution Steps">
+        <div class="step-box">
+          <div class="step-num">STEP 01</div>
+          <h4>Requirement Review</h4>
+          <p>Assess application needs, specs, standards, quantities, and delivery targets.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 02</div>
+          <h4>Technical &amp; Commercial Assessment</h4>
+          <p>Evaluate feasibility, materials, process route, quality scope, and commercial estimation.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 03</div>
+          <h4>Execution Planning</h4>
+          <p>Select qualified engineering resources, workshops, OEMs, labs, or TPI per scope.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 04</div>
+          <h4>Engineering &amp; Production</h4>
+          <p>Deliver design packages, manufactured assemblies, or supplied equipment/spares.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 05</div>
+          <h4>Quality &amp; Inspection</h4>
+          <p>Coordinate checks, testing, documentation, and Third-Party Inspection (TPI) as required.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">STEP 06</div>
+          <h4>Dispatch &amp; Delivery</h4>
+          <p>Support domestic or export packing, shipping terms (EXW, FOB, CIF), and handover records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ENGINEERUP -->
+  <section id="about" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">About EngineerUp</div>
+        <h2>Engineering-Led Execution for Industrial &amp; Commercial Buyers</h2>
+        <p>
+          Headquartered in Mumbai, Maharashtra, India, EngineerUp supports OEMs, EPC contractors,
+          process plants, hospitality/commercial facilities, infrastructure developers, and global
+          buyers with structured technical and supply execution.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Leadership &amp; Technical Foundation</h3>
+          <p>
+            Founded and led by <strong>Dhiren N. Sondagar</strong>, bringing 16+ years of mechanical engineering professional experience in the domains below:
+          </p>
+          <p>
+            Domain exposure spans pressure vessels and process equipment, boiler and thermal systems, water and wastewater treatment, air pollution control and FRP, magnetic separation, mechanical power transmission and gearboxes, electrical components, and commercial kitchen equipment.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Asset-Light Network &amp; Scope Transparency</h3>
+          <ul>
+            <li><strong>Practical Engineering First:</strong> Design, estimation, and manufacturability reviewed before commitments are made.</li>
+            <li><strong>Scalable Partner Capacity:</strong> Matched to machining, fabrication, OEM supply, testing, and inspection needs per order.</li>
+            <li><strong>Clear Record Separation:</strong> Founder prior experience is distinct from EngineerUp's company project history; capabilities, certifications, and commercial terms are verified per scope.</li>
+            <li><strong>Domestic &amp; Export Reach:</strong> Serving industrial clusters across India and buyers in the Middle East, Africa, Southeast Asia, Europe, and North America.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ENGINEERING DESIGN & DEVELOPMENT -->
+  <section id="engineering-design" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Engineering Design &amp; Development</div>
+        <h2>From Concept &amp; CAD to Production-Ready Documentation</h2>
+        <p>
+          Structured engineering deliverables for industrial machinery and commercial equipment,
+          tailored to manufacturability, assembly clarity, and commercial estimation accuracy.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Mechanical &amp; Product Design</h3>
+          <ul>
+            <li>Industrial &amp; commercial equipment and machine assembly design</li>
+            <li>New Product Development (NPD) from concept to production readiness</li>
+            <li>2D drafting, 3D CAD modeling, GA drawings, and detail packages</li>
+            <li>Reverse engineering, design optimization, and VAVE</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>BOMs, BOQs &amp; Commercial Estimation</h3>
+          <ul>
+            <li>Engineering BOM (EBOM), Manufacturing BOM (MBOM), and BOQs</li>
+            <li>Technical specifications, engineering calculations, and material selection</li>
+            <li>Commercial estimation, design reviews, ECNs, and shop-floor support</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Design Tools &amp; Code Alignment</h3>
+          <ul>
+            <li><strong>Tools:</strong> AutoCAD, SolidWorks, and Microsoft Excel (with specialist support as needed)</li>
+            <li><strong>Standards Alignment (Where Applicable to Scope):</strong> ASME Section VIII Div. 1, ASME Section II Part D, ASME B16.5, TEMA, cGMP, and ASME/ISO GD&amp;T</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MANUFACTURING & INDUSTRIAL SUPPLY -->
+  <section id="manufacturing-supply" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Manufacturing &amp; Industrial Supply</div>
+        <h2>Partner-Executed Manufacturing, Industrial &amp; Commercial Supply</h2>
+        <p>
+          Manufacturing, specialized industrial and commercial equipment supply, testing, and
+          inspections are coordinated through qualified external workshops, OEMs, laboratories,
+          and inspecting agencies per project scope.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Industrial &amp; Commercial Supply &amp; Spares</h3>
+          <ul>
+            <li>Process equipment, industrial machinery, and packaged skids</li>
+            <li>Commercial kitchen, HVAC/facility, water treatment, and leisure units</li>
+            <li>Magnetic separation units, power transmission components, and gearboxes</li>
+            <li>Earthing/lightning hardware, environmental/thermal units, and repeat plant spares</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Industrial Supply &amp; Spares</h3>
+          <ul>
+            <li>Process equipment, industrial machinery, and packaged skids</li>
+            <li>Magnetic separation units and permanent magnet assemblies</li>
+            <li>Power transmission components and industrial gearboxes</li>
+            <li>Earthing/lightning hardware, environmental/thermal units, commercial kitchen equipment, and repeat plant spares</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Standards, Testing &amp; TPI (Via Partners)</h3>
+          <ul>
+            <li><strong>Management &amp; Quality:</strong> ISO 9001, ISO 14001, ISO 45001, ISO 3834</li>
+            <li><strong>Pressure &amp; Boilers:</strong> ASME BPVC (including 2025 edition requirements) and IBR compliance/inspection (Boilers Act, 2025 / IBR 2026 where applicable) via approved entities/authorities</li>
+            <li><strong>Statutory, Export &amp; Records:</strong> BIS/IS/QCO, PESO, CE, IECEx/UL/IEEE/AGMA/food-contact declarations, MTCs/MTRs (EN 10204 3.1/3.2), WPS/PQR/WPQ, NDT, TPI, and MDRs</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INDUSTRIES & SECTORS -->
+  <section id="industries" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Industries &amp; Sectors</div>
+        <h2>Nine Industrial &amp; Commercial Verticals Across India &amp; Global Markets</h2>
+        <p>
+          Filter by sector group or review all nine industrial and commercial domains served through
+          design, partner manufacturing, and supply.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter Verticals">
+        <button type="button" class="filter-btn active" data-filter="all">All 9 Verticals</button>
+        <button type="button" class="filter-btn" data-filter="process-thermal">Process, Thermal &amp; Water</button>
+        <button type="button" class="filter-btn" data-filter="mechanical-power">Machinery, Power &amp; Mag</button>
+        <button type="button" class="filter-btn" data-filter="env-infra-food">APC/FRP, Earthing, Food &amp; Leisure</button>
+      </div>
+
+      <div class="grid-3" id="verticals-grid">
+        <article class="card vertical-card" data-group="process-thermal">
+          <span class="vertical-badge">01 &bull; Process Equipment</span>
+          <h3>Pharma, Chemical &amp; Process Equipment</h3>
+          <p>Vessels, reactors, tanks, ANFD/ANF/PNF, RVPD/RCVD, dryers, filters, heat exchangers, mixers/blenders, and skids for pharma, APIs, specialty/fine chemicals, and petrochemicals.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="env-infra-food">
+          <span class="vertical-badge">02 &bull; Food &amp; Kitchen</span>
+          <h3>Food &amp; Beverage (Industrial &amp; Commercial)</h3>
+          <p>Mixing/process vessels, bulk milk chillers, pasteurizers, homogenizers, commercial cooking units, fryers, grillers, ovens, and SS kitchen equipment.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="process-thermal">
+          <span class="vertical-badge">03 &bull; Water &amp; Wastewater</span>
+          <h3>Water &amp; Wastewater Treatment</h3>
+          <p>STP, ETP, WWTP, UF+RO, DAF, ZLD (MEE/ATFD), containerized packages, skimmers, dosing, and media for industrial, municipal, and commercial treatment.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="process-thermal">
+          <span class="vertical-badge">04 &bull; Boiler &amp; Thermal</span>
+          <h3>Boiler &amp; Thermal Engineering</h3>
+          <p>Water tube boilers, WHRB/HRSG, pressure parts, heat transfer units, headers, feed pumps, burners, and thermal assemblies for power and industrial steam.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="mechanical-power">
+          <span class="vertical-badge">05 &bull; Magnetic Separation</span>
+          <h3>Magnetic Separation &amp; Magnetic Products</h3>
+          <p>Overband/cross-belt separators, drum/roll/pulley magnets, magnetic filters, grids/grates, magnetic lifters, and sweepers for metals, mining, recycling, food, and pharma.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="env-infra-food">
+          <span class="vertical-badge">06 &bull; APC &amp; FRP</span>
+          <h3>Air Pollution Control (APC), HVAC &amp; FRP</h3>
+          <p>Wet/venturi/packed-bed scrubbers, bag filters, cyclones, FRP cooling towers/tanks, commercial ventilation blowers, ducting, dampers, and mist eliminators.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="env-infra-food">
+          <span class="vertical-badge">07 &bull; Earthing &amp; Lightning</span>
+          <h3>Earthing, MEP &amp; Lightning Protection</h3>
+          <p>ESE arresters, Franklin rods, SPDs, exothermic welding kits, earthing strips/rods, earth pit accessories, lugs, and clamps for plants, commercial buildings, substations, and infrastructure.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="env-infra-food">
+          <span class="vertical-badge">07 &bull; Earthing &amp; Lightning</span>
+          <h3>Earthing &amp; Lightning Protection</h3>
+          <p>ESE arresters, Franklin rods, SPDs, exothermic welding kits, earthing strips/rods, earth pit accessories, lugs, and clamps for plants, substations, and infrastructure.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="mechanical-power">
+          <span class="vertical-badge">08 &bull; Power Transmission</span>
+          <h3>Mechanical Power Transmission</h3>
+          <p>Helical, bevel-helical, planetary, crane-duty, mill/kiln, and replacement gearboxes; worm/NMRV reducers, couplings, open gears, shafts, and pinions.</p>
+        </article>
+
+        <article class="card vertical-card" data-group="env-infra-food">
+          <span class="vertical-badge">09 &bull; Water Play Systems</span>
+          <h3>Recreational Park Water Play Systems</h3>
+          <p>Multi-level interactive play structures, FRP slides, tipping buckets, splash pads, wave pools, lazy rivers, FRP pools, and filtration/pump sets.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. OUR NETWORK & CAPABILITIES + PARTNER / TALENT / CONTRIBUTOR FORM -->
+  <section id="network" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Our Network &amp; Capabilities</div>
+        <h2>Partner, Dealer, Distributor, Supplier, Freelancer &amp; Job Applicant Intake</h2>
+        <p>
+          EngineerUp collaborates with manufacturers, dealers, distributors, suppliers, engineering
+          professionals, freelancers, testing/TPI providers, supporters, and job seekers/applicants.
+          Submissions route to <code>dhiren.sondagar.engineerup@gmail.com</code> for review and sheet logging.
+        </p>
+      </div>
+
+      <div class="form-card">
+        <h3>Partner, Talent &amp; Contributor Registration Form</h3>
+        <p class="form-intro">
+          Register your shop/supply capabilities, freelance or consulting skills, supporter/BD profile,
+          or job application. Onboarding, hiring, commercial terms, and NDAs are confirmed separately per scope or role.
+        </p>
+
+        <form
+          id="engineerup-network-form"
+          class="eu-sheet-form"
+          data-form-type="Network_Talent"
+          data-endpoint="YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
+          method="POST"
+        >
+          <input type="hidden" name="form_type" value="Network_Talent" />
+          <input type="hidden" name="_subject" id="network-subject" value="[EngineerUp Network & Talent] New Submission" />
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="net-category">Applicant / Participant Category *</label>
+              <select id="net-category" name="category" required>
+                <option value="" selected disabled>Select category</option>
+                <option value="Job Seeker / Job Applicant">Job Seeker / Job Applicant (Full-Time / Part-Time / Internship / Role)</option>
+                <option value="Manufacturing Partner / Job Shop">Manufacturing Partner / Job Shop (Machining, Fabrication, Sheet Metal, Assembly)</option>
+                <option value="Equipment OEM / Supplier / Dealer / Distributor">Equipment OEM / Supplier / Dealer / Distributor</option>
+                <option value="Engineering Freelancer / Design & CAD Consultant">Engineering Freelancer / Design &amp; CAD Consultant</option>
+                <option value="Testing Lab / TPI / Compliance Partner">Testing Lab / TPI / Compliance Partner</option>
+                <option value="Supporter / Business Development / Channel Associate">Supporter / Business Development / Channel Associate</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="net-name">Full Name *</label>
+              <input id="net-name" name="full_name" type="text" required placeholder="Your full name" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="net-org">Company / Organization / Institution (or "Independent") *</label>
+              <input id="net-org" name="organization" type="text" required placeholder="Company name or Independent" />
+            </div>
+
+            <div class="field">
+              <label for="net-role">Role / Designation / Applied Position</label>
+              <input id="net-role" name="role_or_position" type="text" placeholder="e.g., Mechanical Design Engineer, Proprietor, Intern" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="net-email">Email Address *</label>
+              <input id="net-email" name="email" type="email" required placeholder="name@company.com" />
+            </div>
+
+            <div class="field">
+              <label for="net-phone">Phone / WhatsApp *</label>
+              <input id="net-phone" name="phone_whatsapp" type="tel" required placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="net-location">City, State &amp; Country *</label>
+              <input id="net-location" name="location" type="text" required placeholder="e.g., Mumbai, Maharashtra, India" />
+            </div>
+
+            <div class="field">
+              <label for="net-vertical">Primary Vertical / Domain Focus</label>
+              <select id="net-vertical" name="primary_vertical">
+                <option value="" selected>Select primary focus</option>
+                <option value="01. Pharma, Chemical & Process Equipment">01. Pharma, Chemical &amp; Process Equipment</option>
+                <option value="02. Food & Beverage (Industrial & Commercial)">02. Food &amp; Beverage (Industrial &amp; Commercial)</option>
+                <option value="03. Water & Wastewater Treatment">03. Water &amp; Wastewater Treatment</option>
+                <option value="04. Boiler & Thermal Engineering">04. Boiler &amp; Thermal Engineering</option>
+                <option value="05. Magnetic Separation & Magnetic Products">05. Magnetic Separation &amp; Magnetic Products</option>
+                <option value="06. Air Pollution Control (APC) & FRP">06. Air Pollution Control (APC) &amp; FRP</option>
+                <option value="07. Earthing & Lightning Protection">07. Earthing &amp; Lightning Protection</option>
+                <option value="08. Mechanical Power Transmission">08. Mechanical Power Transmission</option>
+                <option value="09. Recreational Park Water Play Systems">09. Recreational Park Water Play Systems</option>
+                <option value="Multi-Sector / General Mechanical / CAD / Supply">Multi-Sector / General Mechanical / CAD / Supply</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="net-details">Capabilities, Machinery/Supply Scope, Skills, Experience &amp; Availability *</label>
+            <textarea
+              id="net-details"
+              name="capabilities_and_experience"
+              rows="4"
+              required
+              placeholder="Share machine capacities, products supplied, CAD/engineering skills, years of experience, portfolio/resume link, or how you want to collaborate..."
+            ></textarea>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I confirm the information provided is accurate and consent to EngineerUp reviewing it for
+              potential collaboration, supplier/partner evaluation, or role consideration. Submission does not
+              create a binding contract, partnership, or offer of employment.
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Submit Network / Talent Registration</button>
+          <span class="form-status" role="status" aria-live="polite"></span>
+
+          <p class="fallback-note">
+            Prefer direct email? Write to
+            <a href="mailto:dhiren.sondagar.engineerup@gmail.com?subject=EngineerUp%20Network%20%26%20Talent%20Registration">
+              dhiren.sondagar.engineerup@gmail.com
+            </a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT US + RFQ FORM + APPS SCRIPT & DEPLOYMENT HELPER -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Contact Us &amp; Request for Quote (RFQ)</div>
+        <h2>Start a Design, Manufacturing, or Industrial &amp; Commercial Supply Enquiry</h2>
+        <p>
+          Share your drawings, BOQ/BOM, specifications, target quantities, or delivery schedule.
+          Enquiries route to <code>dhiren.sondagar.engineerup@gmail.com</code> and can log directly to Google Sheets.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-card">
+          <h3>Request a Quote (RFQ) / Project Enquiry</h3>
+          <p class="form-intro">
+            Provide key technical and commercial details so we can review scope and respond accurately.
+          </p>
+
+          <form
+            id="engineerup-rfq-form"
+            class="eu-sheet-form"
+            data-form-type="RFQ_Enquiry"
+            data-endpoint="YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
+            method="POST"
+          >
+            <input type="hidden" name="form_type" value="RFQ_Enquiry" />
+            <input type="hidden" name="_subject" id="rfq-subject" value="[EngineerUp RFQ] New Project / Supply Enquiry" />
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="rfq-name">Your Name *</label>
+                <input id="rfq-name" name="full_name" type="text" required placeholder="Your full name" />
+              </div>
+
+              <div class="field">
+                <label for="rfq-company">Company / Organization *</label>
+                <input id="rfq-company" name="company" type="text" required placeholder="Company name" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="rfq-email">Work Email *</label>
+                <input id="rfq-email" name="email" type="email" required placeholder="name@company.com" />
+              </div>
+
+              <div class="field">
+                <label for="rfq-phone">Phone / WhatsApp *</label>
+                <input id="rfq-phone" name="phone_whatsapp" type="tel" required placeholder="+91 XXXXX XXXXX" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="rfq-scope">Requirement Type *</label>
+                <select id="rfq-scope" name="requirement_type" required>
+                  <option value="" selected disabled>Select scope</option>
+                  <option value="Engineering Design & CAD / BOM / Estimation">Engineering Design &amp; CAD / BOM / Estimation</option>
+                  <option value="Partner-Executed Manufacturing (Machining / Fabrication / Assembly)">Partner-Executed Manufacturing (Machining / Fabrication / Assembly)</option>
+                  <option value="Industrial & Commercial Equipment / Spares Supply">Industrial &amp; Commercial Equipment / Spares Supply</option>
+                  <option value="End-to-End Design + Manufacturing / Supply">End-to-End Design + Manufacturing / Supply</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rfq-vertical">Industry Vertical</label>
+                <select id="rfq-vertical" name="industry_vertical">
+                  <option value="" selected>Select vertical</option>
+                  <option value="01. Pharma, Chemical & Process Equipment">01. Pharma, Chemical &amp; Process Equipment</option>
+                  <option value="02. Food & Beverage (Industrial & Commercial)">02. Food &amp; Beverage (Industrial &amp; Commercial)</option>
+                  <option value="03. Water & Wastewater Treatment">03. Water &amp; Wastewater Treatment</option>
+                  <option value="04. Boiler & Thermal Engineering">04. Boiler &amp; Thermal Engineering</option>
+                  <option value="05. Magnetic Separation & Magnetic Products">05. Magnetic Separation &amp; Magnetic Products</option>
+                  <option value="06. Air Pollution Control (APC) & FRP">06. Air Pollution Control (APC) &amp; FRP</option>
+                  <option value="07. Earthing & Lightning Protection">07. Earthing &amp; Lightning Protection</option>
+                  <option value="08. Mechanical Power Transmission">08. Mechanical Power Transmission</option>
+                  <option value="09. Recreational Park Water Play Systems">09. Recreational Park Water Play Systems</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="rfq-destination">Delivery Location &amp; Incoterms</label>
+                <input id="rfq-destination" name="delivery_location_incoterms" type="text" placeholder="e.g., Pune / EXW / FOB Nhava Sheva / CIF" />
+              </div>
+
+              <div class="field">
+                <label for="rfq-timeline">Target Timeline / Quantity</label>
+                <input id="rfq-timeline" name="timeline_quantity" type="text" placeholder="e.g., 2 units in 6 weeks" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rfq-specs">Technical Specifications, Drawings / BOM Status &amp; Inspection Needs *</label>
+              <textarea
+                id="rfq-specs"
+                name="technical_specifications"
+                rows="4"
+                required
+                placeholder="Describe equipment/part specs, materials, codes/standards, TPI/NDT needs, or share links to drawings/BOM..."
+              ></textarea>
+            </div>
+
+            <label class="consent-row">
+              <input type="checkbox" name="consent" required />
+              <span>
+                I consent to EngineerUp processing this enquiry to prepare a technical or commercial response.
+                Formal confidentiality/NDA terms can be executed prior to sharing proprietary IP if requested.
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn-primary">Send RFQ Enquiry</button>
+            <button type="button" id="copy-rfq-summary" class="btn btn-secondary">Copy Summary</button>
+            <span class="form-status" role="status" aria-live="polite"></span>
+
+            <p class="fallback-note">
+              Direct contact:
+              <a href="mailto:dhiren.sondagar.engineerup@gmail.com?subject=EngineerUp%20RFQ%20Enquiry">
+                dhiren.sondagar.engineerup@gmail.com
+              </a>
+            </p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Direct Contact &amp; Operational Notes</h3>
+          <p><strong>Enterprise:</strong> EngineerUp</p>
+          <p><strong>Founder &amp; Lead:</strong> Dhiren N. Sondagar</p>
+          <p><strong>Location:</strong> Mumbai, Maharashtra, India (Pan-India &amp; Global Markets)</p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:dhiren.sondagar.engineerup@gmail.com">dhiren.sondagar.engineerup@gmail.com</a>
+          </p>
+
+          <div class="notice-strip">
+            <strong>Scope &amp; Compliance Note:</strong> Manufacturing, testing, statutory approvals,
+            and Third-Party Inspection (TPI) are executed through qualified third-party workshops,
+            OEMs, accredited labs, and inspecting agencies as applicable to each scope. Founder prior
+            experience is separate from EngineerUp's company project record.
+          </div>
+
+          <div class="helper-box">
+            <details class="script-details">
+              <summary>Google Apps Script (Google Sheets Logger)</summary>
+              <p style="margin:8px 0 0; font-size:0.85rem; color:var(--muted);">
+                Deploy this script as a Web App (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>)
+                and replace <code>YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL</code> on both forms.
+              </p>
+              <pre class="code-block"><code>function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = e.parameter || {};
+  var sheetName = data.form_type === "Network_Talent" ? "Network_Talent" : "RFQ_Enquiries";
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Timestamp", "Form Type", "Name", "Company / Org", "Role / Scope",
+      "Email", "Phone / WhatsApp", "Location / Incoterms", "Vertical",
+      "Timeline / Qty", "Details / Specs"
+    ]);
+  }
+
+  sheet.appendRow([
+    new Date(),
+    data.form_type || "",
+    data.full_name || "",
+    data.company || data.organization || "",
+    data.requirement_type || data.category || data.role_or_position || "",
+    data.email || "",
+    data.phone_whatsapp || "",
+    data.delivery_location_incoterms || data.location || "",
+    data.industry_vertical || data.primary_vertical || "",
+    data.timeline_quantity || "",
+    data.technical_specifications || data.capabilities_and_experience || ""
+  ]);
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>EngineerUp</h4>
+          <p style="margin:0 0 8px;">
+            Engineering Design, Partner-Executed Manufacturing &amp; Industrial &amp; Commercial Supply across
+            Pan-India and global markets.
+          </p>
+          <p style="margin:0;">Mumbai, Maharashtra, India</p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <p style="margin:0 0 4px;"><a href="#about">About EngineerUp</a> &bull; <a href="#engineering-design">Design &amp; Development</a></p>
+          <p style="margin:0 0 4px;"><a href="#manufacturing-supply">Manufacturing &amp; Supply</a> &bull; <a href="#industries">Industries &amp; Sectors</a></p>
+          <p style="margin:0;"><a href="#network">Network &amp; Capabilities</a> &bull; <a href="#contact">Contact Us</a></p>
+        </div>
+
+        <div>
+          <h4>Direct Enquiry</h4>
+          <p style="margin:0 0 6px;">
+            Email: <a href="mailto:dhiren.sondagar.engineerup@gmail.com">dhiren.sondagar.engineerup@gmail.com</a>
+          </p>
+          <p style="margin:0; font-size:0.82rem; color:rgba(255,255,255,0.72);">
+            Capabilities, certifications, and commercial terms verified per scope.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="eu-year">2026</span> EngineerUp. All rights reserved.</span>
+        <span>Design &bull; Manufacture &bull; Supply</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Dynamic footer year
+      var yearEl = document.getElementById("eu-year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Mobile navigation toggle
+      var navToggle = document.getElementById("nav-toggle");
+      var mainNav = document.getElementById("main-nav");
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          var isOpen = mainNav.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mainNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mainNav.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // 9-Vertical filter buttons
+      var filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
+      var verticalCards = document.querySelectorAll(".vertical-card[data-group]");
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var selected = btn.getAttribute("data-filter");
+          filterButtons.forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          verticalCards.forEach(function (card) {
+            var group = card.getAttribute("data-group");
+            var show = selected === "all" || group === selected;
+            card.style.display = show ? "" : "none";
+          });
+        });
+      });
+
+      // Form submission handler (Google Apps Script endpoint or mailto fallback)
+      var forms = document.querySelectorAll(".eu-sheet-form");
+      forms.forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var statusEl = form.querySelector(".form-status");
+          var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+          var formData = new FormData(form);
+          var params = new URLSearchParams();
+          formData.forEach(function (value, key) {
+            params.append(key, String(value));
+          });
+
+          var isConfigured = endpoint && endpoint.indexOf("YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") === -1;
+
+          if (isConfigured) {
+            if (statusEl) statusEl.textContent = "Submitting...";
+            fetch(endpoint, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+              body: params.toString()
+            })
+              .then(function () {
+                if (statusEl) {
+                  statusEl.textContent = "Submitted. Thank you—we will review and respond.";
+                }
+                form.reset();
+              })
+              .catch(function () {
+                if (statusEl) {
+                  statusEl.textContent = "Could not send automatically. Please email dhiren.sondagar.engineerup@gmail.com.";
+                }
+              });
+          } else {
+            var typeLabel = params.get("form_type") || "Enquiry";
+            var lines = ["Form Type: " + typeLabel];
+            params.forEach(function (v, k) {
+              if (k !== "consent" && k !== "_subject" && v) {
+                lines.push(k + ": " + v);
+              }
+            });
+            var subject = encodeURIComponent("[EngineerUp] " + typeLabel + " from " + (params.get("full_name") || "Website"));
+            var body = encodeURIComponent(lines.join("\n"));
+            if (statusEl) {
+              statusEl.textContent = "Opening your email client with pre-filled details...";
+            }
+            window.location.href = "mailto:dhiren.sondagar.engineerup@gmail.com?subject=" + subject + "&body=" + body;
+          }
+        });
+      });
+
+      // Copy RFQ Summary helper (using execCommand for iFrame compatibility)
+      var copyBtn = document.getElementById("copy-rfq-summary");
+      var rfqForm = document.getElementById("engineerup-rfq-form");
+      if (copyBtn && rfqForm) {
+        copyBtn.addEventListener("click", function () {
+          var statusEl = rfqForm.querySelector(".form-status");
+          var fd = new FormData(rfqForm);
+          var parts = ["EngineerUp RFQ Summary"];
+          fd.forEach(function (val, key) {
+            if (key !== "consent" && key !== "_subject" && key !== "form_type" && String(val).trim()) {
+              parts.push(key.replace(/_/g, " ") + ": " + String(val).trim());
+            }
+          });
+          var text = parts.join("\n");
+          try {
+            var temp = document.createElement("textarea");
+            temp.value = text;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            var ok = document.execCommand("copy");
+            document.body.removeChild(temp);
+            if (statusEl) {
+              statusEl.textContent = ok ? "RFQ summary copied to clipboard." : "Copy unavailable in this browser.";
+            }
+          } catch (err) {
+            if (statusEl) statusEl.textContent = "Copy unavailable in this browser.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
