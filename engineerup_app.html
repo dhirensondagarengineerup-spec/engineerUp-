@@ -6,6 +6,7 @@
   <title>EngineerUp App | Design • Manufacture • Supply</title>
   <meta name="description" content="EngineerUp mobile-first Progressive Web App for engineering design, partner-executed manufacturing, and industrial & commercial supply across Pan-India and global markets." />
   <meta name="theme-color" content="#083358" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EngineerUp" />
@@ -962,6 +963,13 @@
   <!-- App Logic -->
   <script>
     (function () {
+      // Register Service Worker for PWA / PWABuilder
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
       // Tab switching controller
       var dockBtns = document.querySelectorAll('.dock-btn[data-tab]');
       var views = {
@@ -1159,6 +1167,43 @@
             if (statusEl) statusEl.textContent = 'Copy unavailable in this browser.';
           }
         });
+      }
+    })();
+  </script>
+
+  <!-- EngineerUp Smart App Banner (Android Play Store) -->
+  <div id="eu-app-banner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:9999; background:#083358; color:#ffffff; padding:10px 14px; font-family:Inter,system-ui,sans-serif; align-items:center; gap:10px; box-shadow:0 4px 14px rgba(0,0,0,0.2);">
+    <button id="eu-banner-close" type="button" aria-label="Close" style="background:none; border:none; color:#cbd5e1; font-size:20px; line-height:1; padding:0 4px; cursor:pointer;">&times;</button>
+    <img src="Profile picture_4.png" alt="EngineerUp" style="width:38px; height:38px; border-radius:8px; background:#fff; object-fit:cover; flex-shrink:0;" onerror="this.style.display='none';" />
+    <div style="flex:1; min-width:0;">
+      <div style="font-size:14px; font-weight:700; line-height:1.2;">EngineerUp App</div>
+      <div style="font-size:11px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Design &bull; Manufacture &bull; Supply</div>
+    </div>
+    <a id="eu-banner-cta" href="https://play.google.com/store/apps/details?id=YOUR_PACKAGE_NAME" target="_blank" rel="noopener" style="background:#14639c; color:#ffffff; text-decoration:none; font-size:12px; font-weight:700; padding:8px 14px; border-radius:6px; white-space:nowrap;">Install</a>
+  </div>
+
+  <script>
+    (function () {
+      var isDismissed = localStorage.getItem('eu_app_banner_closed') === '1';
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      var isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (!isDismissed && !isStandalone && isAndroid) {
+        var banner = document.getElementById('eu-app-banner');
+        var header = document.querySelector('header');
+        var main = document.querySelector('main');
+        if (banner) {
+          banner.style.display = 'flex';
+          if (header) header.style.top = '60px';
+          if (main) main.style.paddingTop = '8.75rem';
+
+          document.getElementById('eu-banner-close').addEventListener('click', function () {
+            banner.style.display = 'none';
+            if (header) header.style.top = '';
+            if (main) main.style.paddingTop = '';
+            localStorage.setItem('eu_app_banner_closed', '1');
+          });
+        }
       }
     })();
   </script>

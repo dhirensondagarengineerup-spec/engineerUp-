@@ -1,0 +1,14 @@
+{
+  "name": "EngineerUp",
+  "short_name": "EngineerUp",
+  "description": "Engineering design, partner-executed manufacturing, and industrial & commercial supply across Pan-India and global markets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#083358",
+  "theme_color": "#083358",
+  "icons": [
+    { "src": "Profile picture_4.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "Profile picture_4.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
