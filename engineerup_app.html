@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EngineerUp App | Design • Manufacture • Supply</title>
+  <meta name="description" content="EngineerUp mobile-first Progressive Web App for engineering design, partner-executed manufacturing, and industrial & commercial supply across Pan-India and global markets." />
+  <meta name="theme-color" content="#083358" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EngineerUp" />
+  <link rel="apple-touch-icon" href="Profile picture_4.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#083358',
+            'navy-dark': '#05223b',
+            steel: '#14639c',
+            'steel-hover': '#1d6fa5',
+            'steel-light': '#e8f2f9',
+            slatebg: '#f8fafc',
+            ink: '#102a43',
+            muted: '#486581',
+            borderline: '#d9e2ec'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #102a43;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* App view transitions */
+    .app-view {
+      display: none;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .app-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle grid pattern for hero card */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Safe area spacing for fixed bottom dock */
+    .pb-dock {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .dock-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Active tab indicator */
+    .dock-btn.active {
+      color: #083358;
+    }
+
+    .dock-btn.active .dock-icon-wrap {
+      background-color: #e8f2f9;
+      color: #14639c;
+    }
+
+    .dock-btn.active .dock-label {
+      font-weight: 700;
+    }
+
+    /* Pill filter active state */
+    .sector-pill.active {
+      background-color: #083358;
+      color: #ffffff;
+      border-color: #083358;
+    }
+  </style>
+</head>
+<body class="bg-slatebg text-ink antialiased">
+
+  <!-- Reusable Inline SVG Fallback Emblem (Gear + Lightbulb + Upward Arrow) -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="eu-emblem-svg">
+        <circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#083358" stroke-width="6" />
+        <path d="M54 20H66L68.5 28.4C71.6 29.3 74.5 30.6 77.2 32.3L85 28.1L93.5 36.6L89.3 44.4C91 47.1 92.3 50 93.2 53.1L101.6 55.6V67.6L93.2 70.1C92.3 73.2 91 76.1 89.3 78.8L93.5 86.6L85 95.1L77.2 90.9C74.5 92.6 71.6 93.9 68.5 94.8L66 103.2H54L51.5 94.8C48.4 93.9 45.5 92.6 42.8 90.9L35 95.1L26.5 86.6L30.7 78.8C29 76.1 27.7 73.2 26.8 70.1L18.4 67.6V55.6L26.8 53.1C27.7 50 29 47.1 30.7 44.4L26.5 36.6L35 28.1L42.8 32.3C45.5 30.6 48.4 29.3 51.5 28.4L54 20Z" fill="#14639c" />
+        <circle cx="60" cy="54" r="15.5" fill="#ffffff" />
+        <path d="M54 67H66L64.2 73.5H55.8L54 67Z" fill="#ffffff" />
+        <path d="M56.5 55.5C56.5 51.6 60 51.6 60 55.5C60 51.6 63.5 51.6 63.5 55.5V67" stroke="#14639c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M37 88L53 72L63 82L83 59" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M71 59H83V71" stroke="#ffffff" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Fixed Top App Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderline shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-borderline bg-slatebg flex items-center justify-center shrink-0">
+          <img
+            src="Profile picture_4.png"
+            alt="EngineerUp Logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg class="hidden w-9 h-9" viewBox="0 0 120 120" aria-hidden="true">
+            <use href="#eu-emblem-svg"></use>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-navy font-extrabold text-base tracking-tight">EngineerUp</div>
+          <div class="text-[11px] font-semibold text-muted tracking-wide">Design • Manufacture • Supply</div>
+        </div>
+      </button>
+
+      <!-- Top Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="open-install-btn"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-navy bg-steel-light hover:bg-blue-100 border border-blue-200 transition"
+        >
+          <svg class="w-4 h-4 text-steel" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16" />
+          </svg>
+          Install App
+        </button>
+        <button
+          type="button"
+          onclick="switchTab('contact')"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-steel hover:bg-steel-hover shadow-sm transition active:scale-95"
+        >
+          RFQ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scrollable App Content -->
+  <main class="pt-20 pb-dock max-w-5xl mx-auto px-4">
+
+    <!-- Subtle Install Banner (Mobile & Desktop) -->
+    <div id="install-banner" class="mb-4 bg-white border border-borderline rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-steel-light text-steel flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-navy truncate">Add EngineerUp to Home Screen</div>
+          <div class="text-[11px] text-muted truncate">Quick app-like access on Android &amp; iPhone</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          id="banner-install-btn"
+          class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-steel transition"
+        >
+          Install
+        </button>
+        <button
+          type="button"
+          id="dismiss-install-btn"
+          aria-label="Dismiss install banner"
+          class="p-1.5 rounded-lg text-muted hover:bg-slate-100"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: HOME                                               -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="app-view active space-y-6">
+      <!-- Hero Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-dark via-navy to-steel text-white p-6 sm:p-8 shadow-lg">
+        <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-6">
+          <div class="flex-1 text-center md:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-blue-100 mb-3">
+              Pan-India &amp; Global B2B Execution
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-3">
+              Engineering Ideas. Manufacturing Solutions. Integrated Industrial &amp; Commercial Supply.
+            </h1>
+            <p class="text-sm sm:text-base text-white/85 mb-5 max-w-xl mx-auto md:mx-0">
+              Mechanical design, partner-executed manufacturing, equipment supply &amp; custom spares with single-point technical accountability.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2.5">
+              <button
+                type="button"
+                onclick="switchTab('contact')"
+                class="px-5 py-2.5 rounded-xl bg-white text-navy font-bold text-sm shadow hover:bg-blue-50 transition active:scale-95"
+              >
+                Request a Quote (RFQ)
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('network')"
+                class="px-5 py-2.5 rounded-xl bg-white/10 text-white border border-white/40 font-semibold text-sm hover:bg-white/20 transition active:scale-95"
+              >
+                Join Network
+              </button>
+            </div>
+          </div>
+
+          <!-- Circular Emblem -->
+          <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-white p-2 border-4 border-white/25 shadow-xl shrink-0 flex items-center justify-center overflow-hidden">
+            <img
+              src="Profile picture_4.png"
+              alt="EngineerUp Emblem"
+              class="w-full h-full object-cover rounded-full"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg class="hidden w-full h-full" viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#eu-emblem-svg"></use>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white border border-borderline rounded-2xl p-4 shadow-sm text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-navy">16+</div>
+          <div class="text-xs font-medium text-muted mt-0.5">Yrs Founder Experience</div>
+        </div>
+        <div class="bg-white border border-borderline rounded-2xl p-4 shadow-sm text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-navy">9</div>
+          <div class="text-xs font-medium text-muted mt-0.5">Core Verticals</div>
+        </div>
+        <div class="bg-white border border-borderline rounded-2xl p-4 shadow-sm text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-navy">Pan-India</div>
+          <div class="text-xs font-medium text-muted mt-0.5">&amp; Global Markets</div>
+        </div>
+        <div class="bg-white border border-borderline rounded-2xl p-4 shadow-sm text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-navy">EXW / FOB</div>
+          <div class="text-xs font-medium text-muted mt-0.5">&amp; CIF Ready</div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillar Cards -->
+      <div>
+        <h2 class="text-lg font-extrabold text-navy mb-3">Core Pillars</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-steel-light text-steel flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09c-.66 0-1.25.4-1.51 1z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Engineering Design</h3>
+              <p class="text-xs sm:text-sm text-muted">Mechanical &amp; product design, 2D/3D CAD, BOMs/BOQs, VAVE, and commercial estimation.</p>
+            </div>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-steel-light text-steel flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="14" width="20" height="7" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 14V8a2 2 0 012-2h8a2 2 0 012 2v6M12 2v4M9 10h6" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Manufacturing Processes</h3>
+              <p class="text-xs sm:text-sm text-muted">CNC/VMC machining, fabrication, sheet metal, assemblies, and finishing via vetted partners.</p>
+            </div>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-steel-light text-steel flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-navy text-base mb-1">Industrial &amp; Commercial Supply</h3>
+              <p class="text-xs sm:text-sm text-muted">Process equipment, commercial kitchens, HVAC/facility units, water treatment, gearboxes, earthing &amp; spares.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6-Stage Execution Workflow -->
+      <div class="bg-white border border-borderline rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-steel">Six-Stage Execution Workflow</div>
+          <h2 class="text-lg font-extrabold text-navy">Concept to Dispatch Accountability</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 01</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Requirement Review</h3>
+            <p class="text-xs text-muted">Assess application needs, specs, standards, quantities, and delivery targets.</p>
+          </div>
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 02</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Technical &amp; Commercial Assessment</h3>
+            <p class="text-xs text-muted">Evaluate feasibility, materials, process route, quality scope, and commercial estimation.</p>
+          </div>
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 03</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Execution Planning</h3>
+            <p class="text-xs text-muted">Select qualified engineering resources, workshops, OEMs, labs, or TPI per scope.</p>
+          </div>
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 04</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Engineering &amp; Production</h3>
+            <p class="text-xs text-muted">Deliver design packages, manufactured assemblies, or supplied equipment/spares.</p>
+          </div>
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 05</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Quality &amp; Inspection</h3>
+            <p class="text-xs text-muted">Coordinate checks, testing, documentation, and Third-Party Inspection (TPI) as required.</p>
+          </div>
+          <div class="bg-slatebg border border-borderline border-t-4 border-t-steel rounded-2xl p-4">
+            <div class="text-[11px] font-bold text-steel mb-1">STEP 06</div>
+            <h3 class="font-bold text-navy text-sm mb-1">Dispatch &amp; Delivery</h3>
+            <p class="text-xs text-muted">Support domestic or export packing, shipping terms (EXW, FOB, CIF), and handover records.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Summary Card -->
+      <div class="bg-white border border-borderline rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="w-14 h-14 rounded-full overflow-hidden border border-borderline bg-slatebg shrink-0 flex items-center justify-center">
+            <img
+              src="Profile picture_4.png"
+              alt="EngineerUp Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg class="hidden w-12 h-12" viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#eu-emblem-svg"></use>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-steel">About EngineerUp</div>
+            <h2 class="text-lg font-extrabold text-navy">Leadership &amp; Asset-Light Model</h2>
+          </div>
+        </div>
+        <p class="text-sm text-muted mb-3">
+          Headquartered in <strong class="text-ink">Mumbai, Maharashtra, India</strong>, EngineerUp is founded and led by <strong class="text-ink">Dhiren N. Sondagar</strong>, bringing 16+ years of mechanical engineering professional experience across pressure vessels and process equipment, boiler and thermal systems, water and wastewater treatment, air pollution control and FRP, magnetic separation, mechanical power transmission and gearboxes, electrical components, and commercial kitchen equipment.
+        </p>
+        <div class="bg-steel-light border border-blue-200 rounded-2xl p-3.5 text-xs text-ink">
+          <strong>Scope Transparency:</strong> Founder prior experience is distinct from EngineerUp's company project history; capabilities, certifications, and commercial terms are verified per scope.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SERVICES                                           -->
+    <!-- ========================================================= -->
+    <section id="view-services" class="app-view space-y-6">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-steel">Capabilities</div>
+        <h2 class="text-2xl font-extrabold text-navy">Design, Manufacturing &amp; Supply</h2>
+        <p class="text-sm text-muted mt-1">Structured deliverables tailored to manufacturability, assembly clarity, and industrial &amp; commercial execution.</p>
+      </div>
+
+      <!-- Engineering Design & Development -->
+      <div class="space-y-3">
+        <h3 class="text-base font-extrabold text-navy flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-steel"></span>
+          Engineering Design &amp; Development
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">Mechanical &amp; Product Design</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li>Industrial &amp; commercial equipment and machine assembly design</li>
+              <li>New Product Development (NPD) from concept to production readiness</li>
+              <li>2D drafting, 3D CAD modeling, GA drawings, and detail packages</li>
+              <li>Reverse engineering, design optimization, and VAVE</li>
+            </ul>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">BOMs, BOQs &amp; Commercial Estimation</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li>Engineering BOM (EBOM), Manufacturing BOM (MBOM), and BOQs</li>
+              <li>Technical specifications, engineering calculations, and material selection</li>
+              <li>Commercial estimation, design reviews, ECNs, and shop-floor support</li>
+            </ul>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">Design Tools &amp; Code Alignment</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li><strong>Tools:</strong> AutoCAD, SolidWorks, and Microsoft Excel (with specialist support as needed)</li>
+              <li><strong>Standards Alignment:</strong> ASME Section VIII Div. 1, ASME Section II Part D, ASME B16.5, TEMA, cGMP, and ASME/ISO GD&amp;T</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Manufacturing & Industrial Supply -->
+      <div class="space-y-3">
+        <h3 class="text-base font-extrabold text-navy flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-navy"></span>
+          Manufacturing &amp; Industrial Supply (Via Partners)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">Partner-Executed Processes</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li>CNC / VMC precision machining &amp; turned components</li>
+              <li>Heavy &amp; light MS/SS structural fabrication</li>
+              <li>Sheet metal laser cutting, bending &amp; enclosures</li>
+              <li>Mechanical assembly, testing &amp; surface finishing</li>
+            </ul>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">Equipment &amp; Spares Supply</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li>Process equipment, industrial machinery &amp; packaged skids</li>
+              <li>Commercial kitchen, HVAC/facility, water treatment &amp; leisure units</li>
+              <li>Magnetic separation units &amp; permanent magnet assemblies</li>
+              <li>Power transmission, gearboxes, earthing hardware &amp; plant spares</li>
+            </ul>
+          </article>
+
+          <article class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+            <h4 class="font-bold text-navy mb-2">Standards, Testing &amp; TPI</h4>
+            <ul class="text-xs sm:text-sm text-ink space-y-1.5 list-disc pl-4">
+              <li><strong>Quality:</strong> ISO 9001, ISO 14001, ISO 45001, ISO 3834</li>
+              <li><strong>Pressure/Boilers:</strong> ASME BPVC &amp; IBR compliance/inspection via approved entities</li>
+              <li><strong>Records:</strong> BIS/IS/QCO, PESO, CE, MTCs/MTRs (EN 10204 3.1/3.2), WPS/PQR/WPQ, NDT, TPI &amp; MDRs</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="bg-navy text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow">
+        <div>
+          <div class="font-bold text-base">Have drawings, specs, or a BOQ ready?</div>
+          <div class="text-xs sm:text-sm text-white/80">Send your scope for technical &amp; commercial review.</div>
+        </div>
+        <button type="button" onclick="switchTab('contact')" class="px-5 py-2.5 rounded-xl bg-white text-navy font-bold text-sm hover:bg-blue-50 shrink-0 transition">
+          Submit RFQ
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: SECTORS (9 UNIQUE VERTICALS + FILTER + SEARCH)     -->
+    <!-- ========================================================= -->
+    <section id="view-sectors" class="app-view space-y-5">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-steel">Industries &amp; Sectors</div>
+        <h2 class="text-2xl font-extrabold text-navy">9 Core Verticals</h2>
+        <p class="text-sm text-muted mt-1">Search or filter across our industrial &amp; commercial domains.</p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          type="search"
+          id="sector-search"
+          placeholder="Search sectors (e.g. boiler, gearbox, FRP, kitchen, RO)..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-borderline text-sm focus:outline-none focus:border-steel shadow-sm"
+        />
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Verticals">
+        <button type="button" class="sector-pill active px-3.5 py-1.5 rounded-full border border-borderline bg-white text-xs font-semibold transition" data-filter="all">
+          All 9 Verticals
+        </button>
+        <button type="button" class="sector-pill px-3.5 py-1.5 rounded-full border border-borderline bg-white text-xs font-semibold transition" data-filter="process-thermal">
+          Process, Thermal &amp; Water
+        </button>
+        <button type="button" class="sector-pill px-3.5 py-1.5 rounded-full border border-borderline bg-white text-xs font-semibold transition" data-filter="mechanical-power">
+          Machinery, Power &amp; Mag
+        </button>
+        <button type="button" class="sector-pill px-3.5 py-1.5 rounded-full border border-borderline bg-white text-xs font-semibold transition" data-filter="env-infra-food">
+          APC/FRP, Earthing, Food &amp; Leisure
+        </button>
+      </div>
+
+      <!-- 9 Unique Vertical Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="sectors-grid">
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="process-thermal">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">01 • Process Equipment</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Pharma, Chemical &amp; Process Equipment</h3>
+          <p class="text-xs sm:text-sm text-muted">Vessels, reactors, tanks, ANFD/ANF/PNF, RVPD/RCVD, dryers, filters, heat exchangers, mixers/blenders, and skids for pharma, APIs, specialty/fine chemicals, and petrochemicals.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="env-infra-food">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">02 • Food &amp; Kitchen</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Food &amp; Beverage (Industrial &amp; Commercial)</h3>
+          <p class="text-xs sm:text-sm text-muted">Mixing/process vessels, bulk milk chillers, pasteurizers, homogenizers, commercial cooking units, fryers, grillers, ovens, and SS kitchen equipment.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="process-thermal">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">03 • Water &amp; Wastewater</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Water &amp; Wastewater Treatment</h3>
+          <p class="text-xs sm:text-sm text-muted">STP, ETP, WWTP, UF+RO, DAF, ZLD (MEE/ATFD), containerized packages, skimmers, dosing, and media for industrial, municipal, and commercial treatment.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="process-thermal">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">04 • Boiler &amp; Thermal</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Boiler &amp; Thermal Engineering</h3>
+          <p class="text-xs sm:text-sm text-muted">Water tube boilers, WHRB/HRSG, pressure parts, heat transfer units, headers, feed pumps, burners, and thermal assemblies for power and industrial steam.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="mechanical-power">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">05 • Magnetic Separation</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Magnetic Separation &amp; Magnetic Products</h3>
+          <p class="text-xs sm:text-sm text-muted">Overband/cross-belt separators, drum/roll/pulley magnets, magnetic filters, grids/grates, magnetic lifters, and sweepers for metals, mining, recycling, food, and pharma.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="env-infra-food">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">06 • APC &amp; FRP</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Air Pollution Control (APC), HVAC &amp; FRP</h3>
+          <p class="text-xs sm:text-sm text-muted">Wet/venturi/packed-bed scrubbers, bag filters, cyclones, FRP cooling towers/tanks, commercial ventilation blowers, ducting, dampers, and mist eliminators.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="env-infra-food">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">07 • Earthing &amp; Lightning</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Earthing, MEP &amp; Lightning Protection</h3>
+          <p class="text-xs sm:text-sm text-muted">ESE arresters, Franklin rods, SPDs, exothermic welding kits, earthing strips/rods, earth pit accessories, lugs, and clamps for plants, commercial buildings, substations, and infrastructure.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="mechanical-power">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">08 • Power Transmission</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Mechanical Power Transmission</h3>
+          <p class="text-xs sm:text-sm text-muted">Helical, bevel-helical, planetary, crane-duty, mill/kiln, and replacement gearboxes; worm/NMRV reducers, couplings, open gears, shafts, and pinions.</p>
+        </article>
+
+        <article class="sector-card bg-white border border-borderline rounded-2xl p-5 shadow-sm" data-group="env-infra-food">
+          <span class="inline-block text-[11px] font-bold text-steel bg-steel-light px-2.5 py-0.5 rounded-md mb-2">09 • Water Play Systems</span>
+          <h3 class="font-bold text-navy text-base mb-1.5">Recreational Park Water Play Systems</h3>
+          <p class="text-xs sm:text-sm text-muted">Multi-level interactive play structures, FRP slides, tipping buckets, splash pads, wave pools, lazy rivers, FRP pools, and filtration/pump sets.</p>
+        </article>
+      </div>
+
+      <div id="sectors-empty" class="hidden text-center py-8 text-sm text-muted bg-white border border-borderline rounded-2xl">
+        No matching verticals found. Try clearing your search filter.
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: NETWORK & TALENT REGISTRATION                      -->
+    <!-- ========================================================= -->
+    <section id="view-network" class="app-view space-y-5">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-steel">Our Network &amp; Capabilities</div>
+        <h2 class="text-2xl font-extrabold text-navy">Partner &amp; Talent Registration</h2>
+        <p class="text-sm text-muted mt-1">
+          Manufacturers, dealers, distributors, suppliers, engineering freelancers, testing/TPI providers, supporters &amp; job applicants.
+        </p>
+      </div>
+
+      <div class="bg-white border border-borderline rounded-3xl p-5 sm:p-6 shadow-sm">
+        <form
+          id="app-network-form"
+          class="eu-sheet-form space-y-4"
+          data-form-type="Network_Talent"
+          data-endpoint="YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
+        >
+          <input type="hidden" name="form_type" value="Network_Talent" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="net-category" class="block text-xs font-bold text-ink mb-1">Participant Category *</label>
+              <select id="net-category" name="category" required class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel">
+                <option value="" selected disabled>Select category</option>
+                <option value="Job Seeker / Job Applicant">Job Seeker / Job Applicant</option>
+                <option value="Manufacturing Partner / Job Shop">Manufacturing Partner / Job Shop</option>
+                <option value="Equipment OEM / Supplier / Dealer / Distributor">OEM / Supplier / Dealer / Distributor</option>
+                <option value="Engineering Freelancer / Design & CAD Consultant">Engineering Freelancer / CAD Consultant</option>
+                <option value="Testing Lab / TPI / Compliance Partner">Testing Lab / TPI / Compliance Partner</option>
+                <option value="Supporter / Business Development / Channel Associate">Supporter / BD / Channel Associate</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="net-name" class="block text-xs font-bold text-ink mb-1">Full Name *</label>
+              <input id="net-name" name="full_name" type="text" required placeholder="Your full name" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="net-org" class="block text-xs font-bold text-ink mb-1">Company / Organization (or "Independent") *</label>
+              <input id="net-org" name="organization" type="text" required placeholder="Company name or Independent" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="net-role" class="block text-xs font-bold text-ink mb-1">Role / Designation / Position</label>
+              <input id="net-role" name="role_or_position" type="text" placeholder="e.g., Design Engineer, Proprietor" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="net-email" class="block text-xs font-bold text-ink mb-1">Email Address *</label>
+              <input id="net-email" name="email" type="email" required placeholder="name@company.com" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="net-phone" class="block text-xs font-bold text-ink mb-1">Phone / WhatsApp *</label>
+              <input id="net-phone" name="phone_whatsapp" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="net-location" class="block text-xs font-bold text-ink mb-1">City, State &amp; Country *</label>
+              <input id="net-location" name="location" type="text" required placeholder="e.g., Mumbai, Maharashtra, India" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="net-vertical" class="block text-xs font-bold text-ink mb-1">Primary Vertical / Focus</label>
+              <select id="net-vertical" name="primary_vertical" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel">
+                <option value="" selected>Select primary focus</option>
+                <option value="01. Pharma, Chemical & Process Equipment">01. Pharma, Chemical &amp; Process Equipment</option>
+                <option value="02. Food & Beverage (Industrial & Commercial)">02. Food &amp; Beverage (Industrial &amp; Commercial)</option>
+                <option value="03. Water & Wastewater Treatment">03. Water &amp; Wastewater Treatment</option>
+                <option value="04. Boiler & Thermal Engineering">04. Boiler &amp; Thermal Engineering</option>
+                <option value="05. Magnetic Separation & Magnetic Products">05. Magnetic Separation &amp; Magnetic Products</option>
+                <option value="06. Air Pollution Control (APC) & FRP">06. Air Pollution Control (APC) &amp; FRP</option>
+                <option value="07. Earthing & Lightning Protection">07. Earthing &amp; Lightning Protection</option>
+                <option value="08. Mechanical Power Transmission">08. Mechanical Power Transmission</option>
+                <option value="09. Recreational Park Water Play Systems">09. Recreational Park Water Play Systems</option>
+                <option value="Multi-Sector / General Mechanical / CAD / Supply">Multi-Sector / General Mechanical / CAD / Supply</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="net-details" class="block text-xs font-bold text-ink mb-1">Capabilities, Machinery, Skills &amp; Experience *</label>
+            <textarea
+              id="net-details"
+              name="capabilities_and_experience"
+              rows="4"
+              required
+              placeholder="Share machine capacities, products supplied, CAD/engineering skills, years of experience, portfolio/resume link..."
+              class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel"
+            ></textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+            <input type="checkbox" name="consent" required class="mt-0.5 rounded border-borderline text-steel focus:ring-steel" />
+            <span>I confirm the information provided is accurate and consent to EngineerUp reviewing it for potential collaboration, supplier evaluation, or role consideration.</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-steel transition active:scale-95">
+              Submit Registration
+            </button>
+            <span class="form-status text-xs font-semibold text-navy" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: RFQ & CONTACT                                      -->
+    <!-- ========================================================= -->
+    <section id="view-contact" class="app-view space-y-5">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-steel">Contact Us &amp; RFQ</div>
+        <h2 class="text-2xl font-extrabold text-navy">Request a Quote (RFQ)</h2>
+        <p class="text-sm text-muted mt-1">Share your drawings, BOQ/BOM, specs, quantities, or delivery schedule.</p>
+      </div>
+
+      <!-- Direct Contact Card -->
+      <div class="bg-white border border-borderline rounded-3xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-steel">Direct Contact</div>
+            <div class="text-lg font-extrabold text-navy">Dhiren N. Sondagar</div>
+            <div class="text-xs sm:text-sm text-muted">Mumbai, Maharashtra, India • Pan-India &amp; Global Markets</div>
+            <div class="text-xs sm:text-sm">
+              <a href="mailto:dhiren.sondagar.engineerup@gmail.com" class="text-steel font-semibold hover:underline">
+                dhiren.sondagar.engineerup@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a
+              href="mailto:dhiren.sondagar.engineerup@gmail.com?subject=EngineerUp%20RFQ%20Enquiry"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-steel-light hover:bg-blue-100 text-navy border border-blue-200 font-bold text-xs transition active:scale-95"
+            >
+              Email Us
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-slatebg border border-borderline rounded-2xl p-3.5 text-xs text-muted">
+          <strong class="text-ink">Operational Note:</strong> Manufacturing, testing, statutory approvals, and Third-Party Inspection (TPI) are executed through qualified third-party workshops, OEMs, accredited labs, and inspecting agencies as applicable to each scope. Founder prior experience is separate from EngineerUp's company project record.
+        </div>
+      </div>
+
+      <!-- RFQ Form -->
+      <div class="bg-white border border-borderline rounded-3xl p-5 sm:p-6 shadow-sm">
+        <h3 class="text-lg font-extrabold text-navy mb-4">Submit Project / Supply Enquiry</h3>
+
+        <form
+          id="app-rfq-form"
+          class="eu-sheet-form space-y-4"
+          data-form-type="RFQ_Enquiry"
+          data-endpoint="YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL"
+        >
+          <input type="hidden" name="form_type" value="RFQ_Enquiry" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfq-name" class="block text-xs font-bold text-ink mb-1">Your Name *</label>
+              <input id="rfq-name" name="full_name" type="text" required placeholder="Your full name" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="rfq-company" class="block text-xs font-bold text-ink mb-1">Company / Organization *</label>
+              <input id="rfq-company" name="company" type="text" required placeholder="Company name" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfq-email" class="block text-xs font-bold text-ink mb-1">Work Email *</label>
+              <input id="rfq-email" name="email" type="email" required placeholder="name@company.com" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="rfq-phone" class="block text-xs font-bold text-ink mb-1">Phone / WhatsApp *</label>
+              <input id="rfq-phone" name="phone_whatsapp" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfq-scope" class="block text-xs font-bold text-ink mb-1">Requirement Type *</label>
+              <select id="rfq-scope" name="requirement_type" required class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel">
+                <option value="" selected disabled>Select scope</option>
+                <option value="Engineering Design & CAD / BOM / Estimation">Engineering Design &amp; CAD / BOM / Estimation</option>
+                <option value="Partner-Executed Manufacturing">Partner-Executed Manufacturing (Machining/Fab/Assembly)</option>
+                <option value="Industrial & Commercial Equipment / Spares Supply">Industrial &amp; Commercial Equipment / Spares Supply</option>
+                <option value="End-to-End Design + Manufacturing / Supply">End-to-End Design + Manufacturing / Supply</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="rfq-vertical" class="block text-xs font-bold text-ink mb-1">Industry Vertical</label>
+              <select id="rfq-vertical" name="industry_vertical" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel">
+                <option value="" selected>Select vertical</option>
+                <option value="01. Pharma, Chemical & Process Equipment">01. Pharma, Chemical &amp; Process Equipment</option>
+                <option value="02. Food & Beverage (Industrial & Commercial)">02. Food &amp; Beverage (Industrial &amp; Commercial)</option>
+                <option value="03. Water & Wastewater Treatment">03. Water &amp; Wastewater Treatment</option>
+                <option value="04. Boiler & Thermal Engineering">04. Boiler &amp; Thermal Engineering</option>
+                <option value="05. Magnetic Separation & Magnetic Products">05. Magnetic Separation &amp; Magnetic Products</option>
+                <option value="06. Air Pollution Control (APC) & FRP">06. Air Pollution Control (APC) &amp; FRP</option>
+                <option value="07. Earthing & Lightning Protection">07. Earthing &amp; Lightning Protection</option>
+                <option value="08. Mechanical Power Transmission">08. Mechanical Power Transmission</option>
+                <option value="09. Recreational Park Water Play Systems">09. Recreational Park Water Play Systems</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="rfq-destination" class="block text-xs font-bold text-ink mb-1">Delivery Location &amp; Incoterms</label>
+              <input id="rfq-destination" name="delivery_location_incoterms" type="text" placeholder="e.g., Pune / EXW / FOB / CIF" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+
+            <div>
+              <label for="rfq-timeline" class="block text-xs font-bold text-ink mb-1">Target Timeline / Quantity</label>
+              <input id="rfq-timeline" name="timeline_quantity" type="text" placeholder="e.g., 2 units in 6 weeks" class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel" />
+            </div>
+          </div>
+
+          <div>
+            <label for="rfq-specs" class="block text-xs font-bold text-ink mb-1">Technical Specs, Drawings / BOM &amp; Inspection Needs *</label>
+            <textarea
+              id="rfq-specs"
+              name="technical_specifications"
+              rows="4"
+              required
+              placeholder="Describe equipment/part specs, materials, codes/standards, TPI/NDT needs, or links to drawings/BOM..."
+              class="w-full px-3 py-2.5 rounded-xl bg-slatebg border border-borderline text-sm focus:outline-none focus:border-steel"
+            ></textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+            <input type="checkbox" name="consent" required class="mt-0.5 rounded border-borderline text-steel focus:ring-steel" />
+            <span>I consent to EngineerUp processing this enquiry to prepare a technical or commercial response.</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-steel transition active:scale-95">
+              Send RFQ Enquiry
+            </button>
+            <button type="button" id="copy-rfq-summary" class="px-4 py-2.5 rounded-xl bg-steel-light text-navy border border-blue-200 font-bold text-sm hover:bg-blue-100 transition active:scale-95">
+              Copy Summary
+            </button>
+            <span class="form-status text-xs font-semibold text-navy" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom App Navigation Dock (5 Tabs) -->
+  <nav
+    aria-label="App Navigation"
+    class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-borderline shadow-[0_-4px_20px_rgba(8,51,88,0.06)] dock-safe"
+  >
+    <div class="max-w-lg mx-auto grid grid-cols-5 h-16 px-1">
+      <button type="button" data-tab="home" class="dock-btn active flex flex-col items-center justify-center gap-0.5 text-muted transition focus:outline-none">
+        <span class="dock-icon-wrap px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </span>
+        <span class="dock-label text-[10px]">Home</span>
+      </button>
+
+      <button type="button" data-tab="services" class="dock-btn flex flex-col items-center justify-center gap-0.5 text-muted transition focus:outline-none">
+        <span class="dock-icon-wrap px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </span>
+        <span class="dock-label text-[10px]">Services</span>
+      </button>
+
+      <button type="button" data-tab="sectors" class="dock-btn flex flex-col items-center justify-center gap-0.5 text-muted transition focus:outline-none">
+        <span class="dock-icon-wrap px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span class="dock-label text-[10px]">Sectors</span>
+      </button>
+
+      <button type="button" data-tab="network" class="dock-btn flex flex-col items-center justify-center gap-0.5 text-muted transition focus:outline-none">
+        <span class="dock-icon-wrap px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </span>
+        <span class="dock-label text-[10px]">Network</span>
+      </button>
+
+      <button type="button" data-tab="contact" class="dock-btn flex flex-col items-center justify-center gap-0.5 text-muted transition focus:outline-none">
+        <span class="dock-icon-wrap px-3 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </span>
+        <span class="dock-label text-[10px]">RFQ</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Install App Instructions Modal -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-navy-dark/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl border border-borderline">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl border border-borderline overflow-hidden bg-slatebg flex items-center justify-center shrink-0">
+            <img
+              src="Profile picture_4.png"
+              alt="EngineerUp Icon"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg class="hidden w-10 h-10" viewBox="0 0 120 120" aria-hidden="true">
+              <use href="#eu-emblem-svg"></use>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-navy text-lg">Install EngineerUp App</h3>
+            <p class="text-xs text-muted">Launch full-screen right from your home screen</p>
+          </div>
+        </div>
+        <button type="button" id="close-install-modal" aria-label="Close modal" class="p-1.5 rounded-lg text-muted hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-ink">
+        <div class="bg-slatebg border border-borderline rounded-2xl p-3.5">
+          <div class="font-bold text-navy mb-1">Android (Chrome)</div>
+          <p class="text-muted">Tap the <strong>⋮ Menu</strong> in the top-right corner, then select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+        </div>
+        <div class="bg-slatebg border border-borderline rounded-2xl p-3.5">
+          <div class="font-bold text-navy mb-1">iPhone / iPad (Safari)</div>
+          <p class="text-muted">Tap the <strong>Share</strong> icon at the bottom of Safari, then scroll and tap <strong>"Add to Home Screen"</strong>.</p>
+        </div>
+      </div>
+
+      <button type="button" id="got-it-install-btn" class="mt-5 w-full py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-steel transition">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- App Logic -->
+  <script>
+    (function () {
+      // Tab switching controller
+      var dockBtns = document.querySelectorAll('.dock-btn[data-tab]');
+      var views = {
+        home: document.getElementById('view-home'),
+        services: document.getElementById('view-services'),
+        sectors: document.getElementById('view-sectors'),
+        network: document.getElementById('view-network'),
+        contact: document.getElementById('view-contact')
+      };
+
+      window.switchTab = function (tabName) {
+        if (!views[tabName]) return;
+        Object.keys(views).forEach(function (key) {
+          views[key].classList.toggle('active', key === tabName);
+        });
+        dockBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      dockBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Install modal & banner
+      var installModal = document.getElementById('install-modal');
+      var installBanner = document.getElementById('install-banner');
+      var deferredPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      function openInstallModal() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+          });
+        } else if (installModal) {
+          installModal.classList.remove('hidden');
+        }
+      }
+
+      ['open-install-btn', 'banner-install-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', openInstallModal);
+      });
+
+      ['close-install-modal', 'got-it-install-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            if (installModal) installModal.classList.add('hidden');
+          });
+        }
+      });
+
+      if (installModal) {
+        installModal.addEventListener('click', function (e) {
+          if (e.target === installModal) installModal.classList.add('hidden');
+        });
+      }
+
+      var dismissBannerBtn = document.getElementById('dismiss-install-btn');
+      if (dismissBannerBtn && installBanner) {
+        dismissBannerBtn.addEventListener('click', function () {
+          installBanner.style.display = 'none';
+        });
+      }
+
+      // Sectors filter pills + search
+      var activeFilter = 'all';
+      var sectorPills = document.querySelectorAll('.sector-pill[data-filter]');
+      var sectorCards = document.querySelectorAll('.sector-card[data-group]');
+      var sectorSearch = document.getElementById('sector-search');
+      var sectorsEmpty = document.getElementById('sectors-empty');
+
+      function applySectorFilters() {
+        var query = sectorSearch ? sectorSearch.value.trim().toLowerCase() : '';
+        var visibleCount = 0;
+
+        sectorCards.forEach(function (card) {
+          var group = card.getAttribute('data-group');
+          var text = card.textContent.toLowerCase();
+          var matchesGroup = activeFilter === 'all' || group === activeFilter;
+          var matchesQuery = !query || text.indexOf(query) !== -1;
+          var show = matchesGroup && matchesQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        if (sectorsEmpty) {
+          sectorsEmpty.classList.toggle('hidden', visibleCount > 0);
+        }
+      }
+
+      sectorPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter');
+          sectorPills.forEach(function (p) {
+            p.classList.toggle('active', p === pill);
+          });
+          applySectorFilters();
+        });
+      });
+
+      if (sectorSearch) {
+        sectorSearch.addEventListener('input', applySectorFilters);
+      }
+
+      // Form submission handler (Google Apps Script endpoint or mailto fallback)
+      var forms = document.querySelectorAll('.eu-sheet-form');
+      forms.forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var statusEl = form.querySelector('.form-status');
+          var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+          var formData = new FormData(form);
+          var params = new URLSearchParams();
+          formData.forEach(function (value, key) {
+            params.append(key, String(value));
+          });
+
+          var isConfigured = endpoint && endpoint.indexOf('YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') === -1;
+
+          if (isConfigured) {
+            if (statusEl) statusEl.textContent = 'Submitting...';
+            fetch(endpoint, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+              body: params.toString()
+            })
+              .then(function () {
+                if (statusEl) {
+                  statusEl.textContent = 'Submitted! Thank you—we will review and respond.';
+                }
+                form.reset();
+              })
+              .catch(function () {
+                if (statusEl) {
+                  statusEl.textContent = 'Could not send automatically. Please email dhiren.sondagar.engineerup@gmail.com.';
+                }
+              });
+          } else {
+            var typeLabel = params.get('form_type') || 'Enquiry';
+            var lines = ['Form Type: ' + typeLabel];
+            params.forEach(function (v, k) {
+              if (k !== 'consent' && v) {
+                lines.push(k.replace(/_/g, ' ') + ': ' + v);
+              }
+            });
+            var subject = encodeURIComponent('[EngineerUp App] ' + typeLabel + ' from ' + (params.get('full_name') || 'Visitor'));
+            var body = encodeURIComponent(lines.join('\n'));
+            if (statusEl) {
+              statusEl.textContent = 'Opening email client with pre-filled details...';
+            }
+            window.location.href = 'mailto:dhiren.sondagar.engineerup@gmail.com?subject=' + subject + '&body=' + body;
+          }
+        });
+      });
+
+      // Copy RFQ Summary (execCommand fallback for iframe compatibility)
+      var copyBtn = document.getElementById('copy-rfq-summary');
+      var rfqForm = document.getElementById('app-rfq-form');
+      if (copyBtn && rfqForm) {
+        copyBtn.addEventListener('click', function () {
+          var statusEl = rfqForm.querySelector('.form-status');
+          var fd = new FormData(rfqForm);
+          var parts = ['EngineerUp RFQ Summary'];
+          fd.forEach(function (val, key) {
+            if (key !== 'consent' && key !== 'form_type' && String(val).trim()) {
+              parts.push(key.replace(/_/g, ' ') + ': ' + String(val).trim());
+            }
+          });
+          var text = parts.join('\n');
+          try {
+            var temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            if (statusEl) {
+              statusEl.textContent = ok ? 'RFQ summary copied to clipboard!' : 'Copy unavailable in this browser.';
+            }
+          } catch (err) {
+            if (statusEl) statusEl.textContent = 'Copy unavailable in this browser.';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
